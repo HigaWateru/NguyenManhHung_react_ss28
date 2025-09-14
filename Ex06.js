@@ -1,18 +1,22 @@
-const tasks = [
-    {id: 1, timer: 1},
-    {id: 2, timer: 1.5},
-    {id: 3, timer: 2}
-]
-
-const callTask = (id, timer) => {
-    return new Promise(resolve => setTimeout(() => {
-        console.log(`Task ${id} được thực thi`)
-        resolve()
-    }, timer * 1000))
+const task1 = (nextTask) => {
+    setTimeout(() => {
+        console.log(`Task1 được thực thi`)
+        nextTask()
+    }, 1000)
 }
 
-const renTask = async (tasks, callback) => {
-    for (const task of tasks) await callback(task.id, task.timer)
-    console.log("Hoàn thành")
+const task2 = (nextTask) => {
+    setTimeout(() => {
+        console.log(`Task2 được thực thi`)
+        nextTask()
+    }, 1500)
 }
-renTask(tasks, callTask)
+
+const task3 = (nextTask) => {
+    setTimeout(() => {
+        console.log(`Task3 được thực thi`)
+        nextTask()
+    }, 2000)
+}
+
+task1(() => task2(() => task3(() => console.log('Hoàn thành'))))
